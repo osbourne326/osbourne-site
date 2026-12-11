@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tax Preparation Pricing | Osbourne Bookkeeping</title>
+  <meta name="description" content="Flat-fee tax preparation: simple returns from $85, standard $150, self-employed $275+. Prior-year returns available.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .price { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:500; color:var(--teal); line-height:1; margin:0.3rem 0 0.4rem; white-space:nowrap; }
+    .price span { font-size:0.95rem; color:var(--muted); font-family:'DM Sans',sans-serif; font-weight:300; }
+    .card.featured { border-color:var(--teal); background:var(--teal-light); }
+    .card .btn-primary { margin-top:auto; }
+    .notes { display:grid; gap:0.9rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+    .note { background:var(--warm-white); border:1px solid var(--border); border-radius:6px; padding:1.2rem 1.4rem; font-size:0.9rem; color:var(--muted); font-weight:300; }
+    .note strong { display:block; color:var(--teal-dark); font-weight:500; margin-bottom:0.2rem; }
+    .note a { color:var(--teal); }
+    .offer { background:var(--gold-light); border:1px solid #e3d5bc; border-radius:6px; padding:1.4rem 1.6rem; margin-bottom:2rem; }
+    .offer h2 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:600; color:var(--teal-dark); line-height:1.2; margin-bottom:0.3rem; }
+    .offer p { color:var(--charcoal); font-weight:300; }
+    .fine { margin-top:1.2rem; color:var(--muted); font-size:0.85rem; font-style:italic; }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="page-head">
+    <span class="section-label">Tax preparation</span>
+    <h1>Simple, flat-rate pricing</h1>
+    <p>No hourly surprises. Your price is confirmed before any work begins.</p>
+  </div>
+
+  <section>
+    <div class="offer">
+      <span class="status open" style="background:#fff;">Limited offer</span>
+      <h2>Early Filer Discount: $20 off</h2>
+      <p>The first 20 clients who send all of their documents by February 28, 2027 get $20 off their tax preparation fee. One discount per client.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Simple Return</h3>
+        <div class="price">$85<span> / return</span></div>
+        <p>One W-2 and the standard deduction.</p>
+        <ul class="ticks"><li>Federal e-file</li><li>Direct deposit setup</li><li>3–7 business days</li></ul>
+        <a href="contact.html#simple" class="btn-primary">Get Started</a>
+      </div>
+      <div class="card featured">
+        <span class="status open" style="background:#fff;">Most popular</span>
+        <h3>Standard Return</h3>
+        <div class="price">$150<span> / return</span></div>
+        <p>Multiple W-2s or 1099s, common credits and deductions.</p>
+        <ul class="ticks"><li>Child tax and education credits</li><li>Itemized or standard deduction</li><li>3–7 business days</li></ul>
+        <a href="contact.html#standard" class="btn-primary">Get Started</a>
+      </div>
+      <div class="card">
+        <h3>Self-Employed Return</h3>
+        <div class="price">$275<span>+ / return</span></div>
+        <p>Freelancers, gig workers and sole proprietors (Schedule C).</p>
+        <ul class="ticks"><li>Business expenses and deductions</li><li>Home office and vehicle</li><li>Requires organized income and expense totals</li><li>7–10 business days</li></ul>
+        <a href="contact.html#self" class="btn-primary">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cream">
+    <h2 class="section-title">Good to know</h2>
+    <div class="notes">
+      <div class="note"><strong>Prior-year &amp; past-due returns</strong>Same price as the matching tier, per year. Most are printed and mailed to the IRS; some recent years can be e-filed with an IRS Identity Protection PIN.</div>
+      <div class="note"><strong>Florida has no state income tax</strong>Most Florida residents only need a federal return. Each additional state return is $50.</div>
+      <div class="note"><strong>Not offered right now</strong>Business entity returns (partnerships, S corporations, C corporations) and foreign employment income.</div>
+      <div class="note"><strong>Simple return, lower income?</strong>You may be able to file free through <a href="https://www.irs.gov/filing/irs-free-file-do-your-taxes-for-free" target="_blank" rel="noopener noreferrer">IRS Free File</a> or a local VITA site. If you'd still rather hand it off, I'm here.</div>
+    </div>
+    <p class="fine">All prices are starting rates, confirmed after a review of your documents.</p>
+  </section>
+
+  <section>
+    <div class="card" style="max-width:640px;">
+      <span class="status waitlist">Currently at capacity</span>
+      <h3>Bookkeeping</h3>
+      <p>I'm not taking new bookkeeping clients right now. Join the waitlist and you'll be the first to know when spots open.</p>
+      <a href="contact.html#waitlist" class="btn-outline card-cta" style="align-self:flex-start;">Join the Waitlist</a>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/site.js"></script>
+</body>
+</html>

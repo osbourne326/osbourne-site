@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact | Osbourne Bookkeeping</title>
+  <meta name="description" content="Request a tax preparation quote or join the bookkeeping waitlist. See what documents to gather.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .contact-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:4rem; align-items:start; }
+    .contact-info p { color:var(--muted); font-weight:300; margin-bottom:1.2rem; }
+    .detail { font-size:0.92rem; margin-bottom:0.4rem; overflow-wrap:anywhere; }
+    form { display:flex; flex-direction:column; gap:1.1rem; }
+    .row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; }
+    .field { display:flex; flex-direction:column; gap:0.35rem; }
+    .field label { font-size:0.82rem; font-weight:500; color:var(--muted); }
+    .field input, .field select, .field textarea { padding:0.75rem 1rem; border:1.5px solid var(--border); border-radius:4px; font:16px 'DM Sans',sans-serif; color:var(--charcoal); background:var(--warm-white); outline:none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--teal); }
+    .field textarea { min-height:110px; resize:vertical; }
+    .hint { font-size:0.82rem; color:var(--muted); font-style:italic; }
+    form .btn-primary { align-self:flex-start; }
+    .success { display:none; background:var(--teal-light); border:1px solid var(--teal); border-radius:6px; padding:1.8rem; text-align:center; }
+    .tabs { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.2rem; }
+    .tab { padding:0.5rem 1rem; min-height:44px; border:1.5px solid var(--border); border-radius:22px; background:transparent; font:500 0.85rem 'DM Sans',sans-serif; color:var(--muted); cursor:pointer; }
+    .tab.active { background:var(--teal); border-color:var(--teal); color:#fff; }
+    .panel { display:none; } .panel.active { display:block; }
+    .boxes { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+    .boxes li { font-size:0.92rem; font-weight:300; display:flex; gap:0.6rem; }
+    .boxes li::before { content:'□'; color:var(--teal); flex-shrink:0; }
+    @media(max-width:768px){ .contact-inner{grid-template-columns:1fr; gap:2.2rem} .row{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="page-head">
+    <span class="section-label">Get started</span>
+    <h1>Let's talk about your return</h1>
+    <p>Tell me a little about your situation and I'll reply with your price and next steps within 1 business day.</p>
+  </div>
+
+  <section>
+    <div class="contact-inner">
+      <div class="contact-info">
+        <p>After we confirm your return type and price, you'll get a secure link to upload your documents.</p>
+        <div class="detail">Email: osbournebookkeeping@gmail.com</div>
+        <div class="detail">South Florida, serving clients remotely</div>
+      </div>
+      <div>
+        <div class="success" id="success">
+          <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--teal-dark);">Message received</h3>
+          <p style="color:var(--muted);">Thank you for reaching out. I'll get back to you within 1 business day.</p>
+        </div>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
+          <input type="hidden" name="form-name" value="contact"/>
+          <p style="display:none;"><input name="bot-field"/></p>
+          <div class="row">
+            <div class="field"><label for="fn">First name</label><input id="fn" name="first-name" placeholder="Jane" required></div>
+            <div class="field"><label for="ln">Last name</label><input id="ln" name="last-name" placeholder="Smith" required></div>
+          </div>
+          <div class="field"><label for="em">Email</label><input id="em" type="email" name="email" placeholder="jane@example.com" required></div>
+          <div class="field">
+            <label for="svc">Service needed</label>
+            <select id="svc" name="service" required>
+              <option value="">Select a service...</option>
+              <option value="simple">Tax Preparation — Simple Return</option>
+              <option value="standard">Tax Preparation — Standard Return</option>
+              <option value="self">Tax Preparation — Self-Employed Return</option>
+              <option value="prior">Prior-Year or Past-Due Return</option>
+              <option value="waitlist">Bookkeeping waitlist</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+          </div>
+          <div class="field"><label for="msg">Message</label><textarea id="msg" name="message" placeholder="Tell me a little about your situation..." required></textarea></div>
+          <p class="hint" id="hint">Please don't include Social Security numbers or tax documents here.</p>
+          <button type="submit" class="btn-primary">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="cream">
+    <h2 class="section-title">What to gather</h2>
+    <p class="section-sub">Pick your return type to see the documents you'll need.</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="simple">Simple</button>
+      <button class="tab" data-tab="standard">Standard</button>
+      <button class="tab" data-tab="self">Self-Employed</button>
+      <button class="tab" data-tab="prior">Prior-Year</button>
+    </div>
+    <div class="panel active" id="tab-simple"><ul class="boxes"><li>W-2 from your employer</li><li>Social Security number</li><li>Last year's tax return (if available)</li><li>Bank account info for direct deposit</li><li>Government-issued photo ID</li></ul></div>
+    <div class="panel" id="tab-standard"><ul class="boxes"><li>All W-2 forms</li><li>All 1099 forms (freelance, interest, dividends, unemployment)</li><li>Student loan interest (1098-E)</li><li>Mortgage interest (1098), if applicable</li><li>Childcare expenses and provider's EIN</li><li>Social Security numbers for all dependents</li><li>Last year's tax return</li></ul></div>
+    <div class="panel" id="tab-self"><ul class="boxes"><li>All W-2s and 1099-NEC / 1099-K forms</li><li>Business income and expense totals by category</li><li>Home office measurements (if claiming)</li><li>Mileage log (if claiming vehicle expenses)</li><li>Health insurance premiums paid</li><li>Quarterly estimated tax payments made</li><li>Prior-year tax return</li></ul></div>
+    <div class="panel" id="tab-prior"><ul class="boxes"><li>Income documents for that year (W-2s, 1099s)</li><li>An IRS wage and income transcript if forms are missing</li><li>Any IRS letters or notices you've received</li><li>Your most recent filed return</li><li>IRS Identity Protection PIN, if you have one</li></ul></div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/site.js"></script>
+  <script>
+  {
+    const svc = document.getElementById('svc');
+    const pick = () => { const h = location.hash.slice(1); if ([...svc.options].some(o => o.value === h)) svc.value = h; };
+    pick(); window.addEventListener('hashchange', pick);
+
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+      document.querySelectorAll('.tab, .panel').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById('tab-' + t.dataset.tab).classList.add('active');
+    }));
+
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = new FormData(form);
+      data.set('service', svc.options[svc.selectedIndex].text);
+      fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString() })
+        .then(r => { if (!r.ok) throw 0; form.style.display = 'none'; document.getElementById('success').style.display = 'block'; })
+        .catch(() => { document.getElementById('hint').textContent = 'Something went wrong. Please email osbournebookkeeping@gmail.com directly.'; });
+    });
+  }
+  </script>
+</body>
+</html>

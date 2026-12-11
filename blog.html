@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Decimal Points | Osbourne Bookkeeping Blog</title>
+  <meta name="description" content="Practical articles on taxes, bookkeeping and small business finance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="page-head">
+    <span class="section-label">The Osbourne Bookkeeping blog</span>
+    <h1>Decimal Points</h1>
+    <p>Practical guidance on taxes, bookkeeping and managing your finances with confidence.</p>
+  </div>
+  <section>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All Posts</button>
+      <button class="filter-btn" data-filter="tax">Tax Tips</button>
+      <button class="filter-btn" data-filter="bk">Bookkeeping</button>
+    </div>
+    <div class="post-list">
+      <article class="card post-card" data-cat="tax">
+        <div class="post-cat">Tax Tips</div>
+        <h2><a href="blog-missed-tax-deadline.html">Missed the Tax Deadline? Here&#x27;s Exactly What to Do Next</a></h2>
+        <p>What the late-filing and late-payment penalties actually cost, and how to ask the IRS to reduce or remove them.</p>
+        <div class="meta card-cta"><span>April 19, 2026</span><span>8 min read</span></div>
+      </article>
+      <article class="card post-card" data-cat="tax">
+        <div class="post-cat">Tax Tips</div>
+        <h2><a href="blog-tax-checklist.html">Tax Season Checklist: Everything You Need Before You File</a></h2>
+        <p>Every document to gather before you file, including what to bring for the new tip, overtime and car loan deductions.</p>
+        <div class="meta card-cta"><span>April 11, 2026</span><span>6 min read</span></div>
+      </article>
+      <article class="card post-card" data-cat="tax">
+        <div class="post-cat">Tax Tips</div>
+        <h2><a href="blog-self-employed-deductions.html">Self-Employed? Here&#x27;s What You Can Actually Deduct</a></h2>
+        <p>Home office, mileage at the 2026 rate, health insurance and more: the deductions freelancers most often miss.</p>
+        <div class="meta card-cta"><span>April 11, 2026</span><span>6 min read</span></div>
+      </article>
+      <article class="card post-card" data-cat="tax">
+        <div class="post-cat">Tax Tips</div>
+        <h2><a href="blog-tax-extension.html">How to File a Tax Extension With the IRS (And Why You Should Still Pay by the Deadline)</a></h2>
+        <p>An extension gives you more time to file, not more time to pay. Here&#x27;s how to request one for free.</p>
+        <div class="meta card-cta"><span>April 11, 2026</span><span>6 min read</span></div>
+      </article>
+      <article class="card post-card" data-cat="bk">
+        <div class="post-cat">Bookkeeping</div>
+        <h2><a href="blog-bookkeeping-mistakes.html">5 Bookkeeping Mistakes Small Business Owners Make (And How to Avoid Them)</a></h2>
+        <p>Mixing accounts, skipping reconciliations and other habits that turn tax season into a scramble.</p>
+        <div class="meta card-cta"><span>April 11, 2026</span><span>5 min read</span></div>
+      </article>
+      <article class="card post-card" data-cat="bk">
+        <div class="post-cat">Bookkeeping</div>
+        <h2><a href="blog-bookkeeper-vs-accountant.html">The Difference Between a Bookkeeper and an Accountant</a></h2>
+        <p>Bookkeepers, accountants and tax preparers each do different jobs. Here&#x27;s which one you actually need.</p>
+        <div class="meta card-cta"><span>April 11, 2026</span><span>4 min read</span></div>
+      </article>
+      <article class="card post-card" data-cat="bk">
+        <div class="post-cat">Bookkeeping</div>
+        <h2><a href="blog-clean-books.html">Why Your Small Business Needs Clean Books Before Tax Season</a></h2>
+        <p>Your return is only as good as your records. Why keeping up during the year saves money and stress.</p>
+        <div class="meta card-cta"><span>April 11, 2026</span><span>5 min read</span></div>
+      </article>
+      <article class="card post-card" data-cat="bk">
+        <div class="post-cat">Bookkeeping</div>
+        <h2><a href="blog-excel-vs-quickbooks.html">Excel vs. QuickBooks: Which Is Right for Your Business?</a></h2>
+        <p>When a spreadsheet is enough, when QuickBooks is worth the monthly cost, and what it costs now.</p>
+        <div class="meta card-cta"><span>April 11, 2026</span><span>5 min read</span></div>
+      </article>
+    </div>
+  </section>
+  <script>
+  {
+    const btns = document.querySelectorAll('.filter-btn');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.classList.toggle('active', x === b));
+      document.querySelectorAll('.post-card').forEach(c => {
+        c.hidden = !(b.dataset.filter === 'all' || c.dataset.cat === b.dataset.filter);
+      });
+    }));
+  }
+  </script>
+  <div id="site-footer"></div>
+  <script src="js/site.js"></script>
+</body>
+</html>
