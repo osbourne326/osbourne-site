@@ -1,3 +1,16 @@
+---
+title: 'Tax Season Checklist: Everything You Need Before You File'
+date: '2026-04-11'
+updated: '2026-12-10'
+category: Tax Tips
+excerpt: Every document to gather before you file, including what to bring for the
+  new tip, overtime and car loan deductions.
+cta: tax
+related:
+- blog-self-employed-deductions
+- blog-tax-extension
+format: html
+---
 <p>Tax season has a way of sneaking up on people. One day it's January and you have plenty of time, and the next it's mid-March and you're hunting for last year's return and that one 1099 you almost forgot. A little preparation goes a long way. Having the right documents ready before you sit down to file, or before you hand things off to a tax professional, saves time, reduces stress and helps make sure nothing gets missed.</p>
 
 <h2>Personal Information</h2>

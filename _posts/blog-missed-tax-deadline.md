@@ -1,3 +1,16 @@
+---
+title: Missed the Tax Deadline? Here's Exactly What to Do Next
+date: '2026-04-19'
+updated: '2026-12-10'
+category: Tax Tips
+excerpt: What the late-filing and late-payment penalties actually cost, and how to
+  ask the IRS to reduce or remove them.
+cta: prior
+related:
+- blog-tax-extension
+- blog-tax-checklist
+format: html
+---
 <details class="toc">
   <summary>In this article</summary>
   <ol>

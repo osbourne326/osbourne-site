@@ -1,3 +1,16 @@
+---
+title: Why Your Small Business Needs Clean Books Before Tax Season
+date: '2026-04-11'
+updated: '2026-12-10'
+category: Bookkeeping
+excerpt: Your return is only as good as your records. Why keeping up during the year
+  saves money and stress.
+cta: bk
+related:
+- blog-bookkeeping-mistakes
+- blog-self-employed-deductions
+format: html
+---
 <p>Tax season is stressful enough on its own. For small business owners who haven't kept up with their books during the year, it can be much worse: late nights digging through bank statements, missed deductions, rushed filings and sometimes a tax bill that could have been planned for.</p>
 
 <h2>Your Tax Return Is Only as Good as Your Records</h2>

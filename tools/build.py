@@ -1,51 +1,64 @@
-"""Build blog posts, the blog index and the privacy page for the Osbourne Bookkeeping site draft.
+"""Build blog posts, the blog index and the privacy page for osbournebookkeeping.com.
 
-Usage: python3 build.py <site folder>
-Reads <site>/_src/posts/<slug>.html (article bodies) and writes <site>/<slug>.html, blog.html, privacy.html.
+Usage: python3 tools/build.py .
+Reads every _posts/<slug>.md (YAML front matter + Markdown or HTML body, written by hand or by
+the /admin publishing dashboard) and writes <slug>.html, blog.html and privacy.html.
+Netlify runs this on every deploy (see netlify.toml).
 """
+import datetime
 import html
 import pathlib
+import re
 import sys
 
-SITE = pathlib.Path(sys.argv[1])
-UPDATED = "Updated December 2026"
+import markdown
+import yaml
 
+SITE = pathlib.Path(sys.argv[1])
 TAX, BK = "Tax Tips", "Bookkeeping"
-POSTS = [
-    dict(slug="blog-missed-tax-deadline", cat=TAX, date="April 19, 2026", mins=8,
-         title="Missed the Tax Deadline? Here's Exactly What to Do Next",
-         excerpt="What the late-filing and late-payment penalties actually cost, and how to ask the IRS to reduce or remove them.",
-         related=["blog-tax-extension", "blog-tax-checklist"], cta="prior"),
-    dict(slug="blog-tax-checklist", cat=TAX, date="April 11, 2026", mins=6,
-         title="Tax Season Checklist: Everything You Need Before You File",
-         excerpt="Every document to gather before you file, including what to bring for the new tip, overtime and car loan deductions.",
-         related=["blog-self-employed-deductions", "blog-tax-extension"], cta="tax"),
-    dict(slug="blog-self-employed-deductions", cat=TAX, date="April 11, 2026", mins=6,
-         title="Self-Employed? Here's What You Can Actually Deduct",
-         excerpt="Home office, mileage at the 2026 rate, health insurance and more: the deductions freelancers most often miss.",
-         related=["blog-tax-checklist", "blog-clean-books"], cta="self"),
-    dict(slug="blog-tax-extension", cat=TAX, date="April 11, 2026", mins=6,
-         title="How to File a Tax Extension With the IRS (And Why You Should Still Pay by the Deadline)",
-         excerpt="An extension gives you more time to file, not more time to pay. Here's how to request one for free.",
-         related=["blog-missed-tax-deadline", "blog-tax-checklist"], cta="tax"),
-    dict(slug="blog-bookkeeping-mistakes", cat=BK, date="April 11, 2026", mins=5,
-         title="5 Bookkeeping Mistakes Small Business Owners Make (And How to Avoid Them)",
-         excerpt="Mixing accounts, skipping reconciliations and other habits that turn tax season into a scramble.",
-         related=["blog-clean-books", "blog-excel-vs-quickbooks"], cta="bk"),
-    dict(slug="blog-bookkeeper-vs-accountant", cat=BK, date="April 11, 2026", mins=4,
-         title="The Difference Between a Bookkeeper and an Accountant",
-         excerpt="Bookkeepers, accountants and tax preparers each do different jobs. Here's which one you actually need.",
-         related=["blog-bookkeeping-mistakes", "blog-clean-books"], cta="bk"),
-    dict(slug="blog-clean-books", cat=BK, date="April 11, 2026", mins=5,
-         title="Why Your Small Business Needs Clean Books Before Tax Season",
-         excerpt="Your return is only as good as your records. Why keeping up during the year saves money and stress.",
-         related=["blog-bookkeeping-mistakes", "blog-self-employed-deductions"], cta="bk"),
-    dict(slug="blog-excel-vs-quickbooks", cat=BK, date="April 11, 2026", mins=5,
-         title="Excel vs. QuickBooks: Which Is Right for Your Business?",
-         excerpt="When a spreadsheet is enough, when QuickBooks is worth the monthly cost, and what it costs now.",
-         related=["blog-bookkeeping-mistakes", "blog-bookkeeper-vs-accountant"], cta="bk"),
-]
-BY_SLUG = {p["slug"]: p for p in POSTS}
+
+
+def nice(d):
+    if isinstance(d, str):
+        d = datetime.date.fromisoformat(d[:10])
+    if isinstance(d, datetime.datetime):
+        d = d.date()
+    return d, f"{d:%B} {d.day}, {d.year}"
+
+
+def load_posts():
+    posts = []
+    for f in sorted((SITE / "_posts").glob("*.md")):
+        raw = f.read_text()
+        m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", raw, re.S)
+        if not m:
+            continue
+        meta = yaml.safe_load(m.group(1)) or {}
+        if meta.get("draft"):
+            continue
+        body = m.group(2)
+        html_body = body if meta.get("format") == "html" else markdown.markdown(
+            body, extensions=["extra", "sane_lists"])
+        date, date_text = nice(meta["date"])
+        updated = meta.get("updated")
+        words = len(re.sub(r"<[^>]+>", " ", html_body).split())
+        posts.append(dict(
+            slug=f.stem, title=meta["title"], cat=meta.get("category", TAX), date=date,
+            date_text=date_text, updated_text=(nice(updated)[1] if updated else ""),
+            mins=max(2, round(words / 200)), excerpt=meta.get("excerpt", ""),
+            cta=meta.get("cta", "tax"), related=meta.get("related") or [], body=html_body))
+    posts.sort(key=lambda p: p["date"], reverse=True)
+    by_slug = {p["slug"]: p for p in posts}
+    for p in posts:  # fill in related posts automatically when none were chosen
+        rel = [r for r in p["related"] if r in by_slug and r != p["slug"]]
+        for q in posts:
+            if len(rel) >= 2:
+                break
+            if q["slug"] != p["slug"] and q["slug"] not in rel and q["cat"] == p["cat"]:
+                rel.append(q["slug"])
+        p["related"] = rel[:2]
+    return posts, by_slug
+
 
 CTAS = {
     "tax": ('Want someone to handle your return? I prepare individual and self-employed returns '
@@ -91,8 +104,8 @@ def page(title, description, body):
 
 
 def build_post(p):
-    article = (SITE / "_src/posts" / f"{p['slug']}.html").read_text()
-    text, buttons = CTAS[p["cta"]]
+    article = p["body"]
+    text, buttons = CTAS.get(p["cta"], CTAS["tax"])
     related = "".join(
         f'<a href="{r}.html"><span>{BY_SLUG[r]["cat"]}</span>{html.escape(BY_SLUG[r]["title"])}</a>'
         for r in p["related"])
@@ -101,7 +114,7 @@ def build_post(p):
     <div class="crumbs"><a href="index.html">Home</a> / <a href="blog.html">Decimal Points</a> / {p['cat']}</div>
     <span class="section-label">{p['cat']}</span>
     <h1>{html.escape(p['title'])}</h1>
-    <div class="meta"><span>{p['date']}</span><span>{UPDATED}</span><span>{p['mins']} min read</span></div>
+    <div class="meta"><span>{p['date_text']}</span>{f"<span>Updated {p['updated_text']}</span>" if p['updated_text'] else ''}<span>{p['mins']} min read</span></div>
   </div>
   <div class="post-layout">
     <article class="post-content">
@@ -124,7 +137,7 @@ def build_index():
         <div class="post-cat">{p['cat']}</div>
         <h2><a href="{p['slug']}.html">{html.escape(p['title'])}</a></h2>
         <p>{html.escape(p['excerpt'])}</p>
-        <div class="meta card-cta"><span>{p['date']}</span><span>{p['mins']} min read</span></div>
+        <div class="meta card-cta"><span>{p['date_text']}</span><span>{p['mins']} min read</span></div>
       </article>""" for p in POSTS)
     body = f"""
   <div class="page-head">
@@ -188,6 +201,7 @@ def build_privacy():
              "How Osbourne Bookkeeping collects, uses and protects your information.", body))
 
 
+POSTS, BY_SLUG = load_posts()
 for p in POSTS:
     build_post(p)
 build_index()

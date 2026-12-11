@@ -1,3 +1,16 @@
+---
+title: The Difference Between a Bookkeeper and an Accountant
+date: '2026-04-11'
+updated: '2026-12-10'
+category: Bookkeeping
+excerpt: Bookkeepers, accountants and tax preparers each do different jobs. Here's
+  which one you actually need.
+cta: bk
+related:
+- blog-bookkeeping-mistakes
+- blog-clean-books
+format: html
+---
 <p>If you've ever looked for help with your business finances, you've probably seen "bookkeeper" and "accountant" used almost interchangeably. They're not the same thing. Knowing the difference helps you figure out what kind of help you actually need.</p>
 
 <h2>What a Bookkeeper Does</h2>

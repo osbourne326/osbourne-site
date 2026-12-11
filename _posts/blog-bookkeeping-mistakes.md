@@ -1,3 +1,16 @@
+---
+title: 5 Bookkeeping Mistakes Small Business Owners Make (And How to Avoid Them)
+date: '2026-04-11'
+updated: '2026-12-10'
+category: Bookkeeping
+excerpt: Mixing accounts, skipping reconciliations and other habits that turn tax
+  season into a scramble.
+cta: bk
+related:
+- blog-clean-books
+- blog-excel-vs-quickbooks
+format: html
+---
 <p>Running a small business means wearing a lot of hats, and for most owners bookkeeping is the one that fits least comfortably. It isn't why you started your business, and it's easy to put off until "later." But messy books create real problems down the road: surprise tax bills, cash flow confusion and a lot of stress at year-end.</p>
 
 <h2>1. Mixing Personal and Business Finances</h2>

@@ -1,3 +1,16 @@
+---
+title: Self-Employed? Here's What You Can Actually Deduct
+date: '2026-04-11'
+updated: '2026-12-10'
+category: Tax Tips
+excerpt: 'Home office, mileage at the 2026 rate, health insurance and more: the deductions
+  freelancers most often miss.'
+cta: self
+related:
+- blog-tax-checklist
+- blog-clean-books
+format: html
+---
 <p>One of the real advantages of being self-employed is that you can deduct legitimate business expenses from your taxable income. The IRS allows you to deduct any expense that is "ordinary and necessary" for your trade or business, meaning it's common in your industry and helpful for running your business.</p>
 
 <h2>Home Office Deduction</h2>

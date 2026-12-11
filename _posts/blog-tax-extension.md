@@ -1,3 +1,17 @@
+---
+title: How to File a Tax Extension With the IRS (And Why You Should Still Pay by the
+  Deadline)
+date: '2026-04-11'
+updated: '2026-12-10'
+category: Tax Tips
+excerpt: An extension gives you more time to file, not more time to pay. Here's how
+  to request one for free.
+cta: tax
+related:
+- blog-missed-tax-deadline
+- blog-tax-checklist
+format: html
+---
 <p>Every year, millions of taxpayers file for an extension, and every year many of them misunderstand what an extension actually does. If you won't be ready to file by the April deadline, an extension is a legitimate and easy option. But there's one critical piece that often gets overlooked, and it can cost you.</p>
 
 <h2>What a Tax Extension Actually Does</h2>

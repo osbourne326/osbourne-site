@@ -1,0 +1,71 @@
+# Publishing dashboard (Decap CMS) for osbournebookkeeping.com
+# Sign in at https://osbournebookkeeping.com/admin with GitHub (osbourne326).
+backend:
+  name: github
+  repo: osbourne326/osbourne-site
+  branch: main
+  commit_messages:
+    create: 'New post: {{slug}}'
+    update: 'Update post: {{slug}}'
+    delete: 'Delete post: {{slug}}'
+    uploadMedia: 'Upload image: {{path}}'
+    deleteMedia: 'Delete image: {{path}}'
+
+site_url: https://osbournebookkeeping.com
+display_url: https://osbournebookkeeping.com
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    description: Decimal Points articles. Publishing a post puts it live on the site within a minute or two.
+    folder: _posts
+    create: true
+    slug: 'blog-{{slug}}'
+    extension: md
+    format: frontmatter
+    summary: '{{title}} · {{date}}'
+    sortable_fields: [date, title, category]
+    preview_path: '{{slug}}.html'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Publish date
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: MMMM D, YYYY
+        time_format: false
+      - label: Category
+        name: category
+        widget: select
+        options: [Tax Tips, Bookkeeping]
+        default: Tax Tips
+      - label: Short summary
+        name: excerpt
+        widget: text
+        hint: One or two sentences. Shown on the blog page and in Google results.
+      - label: Button at the end of the post
+        name: cta
+        widget: select
+        default: tax
+        options:
+          - { label: 'Tax prep: see pricing / get in touch', value: tax }
+          - { label: 'Self-employed returns', value: self }
+          - { label: 'Past-due / prior-year returns', value: prior }
+          - { label: 'Bookkeeping waitlist + templates', value: bk }
+      - label: Last updated (optional)
+        name: updated
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: MMMM D, YYYY
+        time_format: false
+        required: false
+      - label: Hide from site (save as draft)
+        name: draft
+        widget: boolean
+        default: false
+      - { label: Article, name: body, widget: markdown }
+      - { label: Format, name: format, widget: hidden, default: markdown }
+      - { label: Related posts, name: related, widget: hidden, required: false }

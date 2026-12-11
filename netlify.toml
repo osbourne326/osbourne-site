@@ -1,0 +1,4 @@
+# Netlify rebuilds the blog pages from _posts/ on every change (including posts published from /admin).
+[build]
+  command = "python3 tools/build.py ."
+  publish = "."
